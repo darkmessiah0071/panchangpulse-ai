@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PanchangPulse – The most complete free Vedic Panchang Chrome extension. Tithi, Nakshatra, Muhurat, Choghadiya, Rashi & AI guidance. Free forever for core features.">
+<meta name="keywords" content="panchang, vedic calendar, tithi, nakshatra, muhurat, choghadiya, rashi, rahukaal, chrome extension, hindu calendar, vedic astrology">
+<meta property="og:title" content="PanchangPulse – Best Daily Panchang FREE">
+<meta property="og:description" content="Complete Vedic Panchang in your browser. Tithi, Nakshatra, Muhurat, Choghadiya, Rashi insights and AI guidance — all on-device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darkmessiah0071.github.io/panchangpulse-ai/">
+<title>PanchangPulse – Best Daily Panchang FREE | Vedic Panchang Chrome Extension</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:     #06020a;
+    --gold:   #F5C842;
+    --saff:   #FF9500;
+    --cream:  #FFF3E0;
+    --muted:  #9A7040;
+    --card:   rgba(245,200,66,.06);
+    --card-b: rgba(245,200,66,.15);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(6,2,10,.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(245,200,66,.12);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Cinzel', serif; font-size: 18px; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .nav-links { display: flex; gap: 24px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+  .nav-links a { color: var(--muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); text-decoration: none; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(100,30,0,.6) 0%, transparent 65%),
+                linear-gradient(180deg, #1e0540 0%, #06020a 60%);
+    position: relative; overflow: hidden;
+  }
+  .hero-om {
+    font-size: 72px;
+    display: inline-block;
+    animation: floatOm 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(245,200,66,.5));
+    margin-bottom: 20px;
+  }
+  @keyframes floatOm { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: .04em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--saff); }
+  .hero p {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: rgba(255,243,224,.75);
+    max-width: 640px;
+    margin: 0 auto 32px;
+  }
+  .btn-cws {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--saff), #D97B00);
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    border-radius: 50px;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(255,149,0,.4);
+  }
+  .btn-cws:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,149,0,.55); text-decoration: none; }
+  .hero-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  /* DIVIDER */
+  .divider {
+    text-align: center;
+    margin: 0 auto;
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* SECTION */
+  section { padding: 64px 24px; max-width: 900px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 40px; font-style: italic; font-size: 16px; }
+
+  /* FEATURES */
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .feat-card {
+    background: var(--card);
+    border: 1px solid var(--card-b);
+    border-radius: 12px;
+    padding: 24px 20px;
+    transition: border-color .2s, background .2s;
+  }
+  .feat-card:hover { border-color: rgba(245,200,66,.35); background: rgba(245,200,66,.09); }
+  .feat-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+  .feat-title { font-family: 'Cinzel', serif; font-size: 15px; color: var(--gold); margin-bottom: 6px; }
+  .feat-desc { font-size: 15px; color: rgba(255,243,224,.65); line-height: 1.6; }
+
+  /* PRICING */
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .price-card {
+    border: 1px solid var(--card-b);
+    border-radius: 14px;
+    padding: 28px 22px;
+    text-align: center;
+    position: relative;
+    transition: all .2s;
+  }
+  .price-card:hover { transform: translateY(-3px); border-color: rgba(245,200,66,.35); }
+  .price-card.free     { background: rgba(138,96,64,.1); }
+  .price-card.monthly  { background: rgba(245,200,66,.07); }
+  .price-card.yearly   { background: rgba(255,149,0,.08); border-color: rgba(255,149,0,.35); }
+  .price-card.lifetime { background: linear-gradient(135deg,rgba(168,85,247,.1),rgba(245,200,66,.07)); border-color: rgba(168,85,247,.35); }
+  .price-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--saff); color: #fff; font-family: 'Cinzel', serif; font-size: 10px; padding: 3px 14px; border-radius: 20px; letter-spacing: .06em; white-space: nowrap; }
+  .price-name { font-family: 'Cinzel', serif; font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+  .price-amount { font-size: 32px; font-weight: 700; color: var(--cream); margin-bottom: 4px; font-family: 'Cinzel', serif; }
+  .price-period { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .price-feats { list-style: none; text-align: left; font-size: 14px; color: rgba(255,243,224,.7); line-height: 2; }
+  .price-feats li::before { content: '✓ '; color: var(--gold); }
+
+  /* PRIVACY SUMMARY */
+  .privacy-box {
+    background: rgba(74,222,128,.05);
+    border: 1px solid rgba(74,222,128,.2);
+    border-radius: 12px;
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .privacy-box h3 { font-family: 'Cinzel', serif; font-size: 20px; color: #4ade80; margin-bottom: 10px; }
+  .privacy-box p { color: rgba(255,243,224,.7); font-size: 15px; max-width: 580px; margin: 0 auto; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid rgba(245,200,66,.08);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--muted); margin: 0 10px; }
+  footer a:hover { color: var(--gold); }
+  .footer-om { font-size: 24px; display: block; margin-bottom: 10px; }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .feat-grid  { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🕉️ PanchangPulse</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#privacy">Privacy</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-om">🕉️</div>
+  <h1>The Most Complete<br><span>Vedic Panchang</span><br>for Your Browser</h1>
+  <p>Tithi, Nakshatra, Yoga, Choghadiya, Muhurats, Rashi guidance and on-device AI — all in one beautiful Chrome extension. Free forever for core features.</p>
+  <a class="btn-cws" href="https://chrome.google.com/webstore/detail/kngfilhmnbillfloebpiclaklobnnjef" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="white" stroke-width="1.5"/><path d="M10 6.5C8.07 6.5 6.5 8.07 6.5 10S8.07 13.5 10 13.5 13.5 11.93 13.5 10 11.93 6.5 10 6.5z" fill="white"/></svg>
+    Add to Chrome — Free
+  </a>
+  <p class="hero-note">⭐ Completely free to install · No account required · Works offline</p>
+</div>
+
+<div style="padding: 8px 0"><div class="divider"></div></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <h2 class="section-title">Everything You Need</h2>
+  <p class="section-sub">Precision Vedic calculations for 49+ Indian cities using Jean Meeus astronomical algorithms and Lahiri Ayanamsa</p>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <span class="feat-icon">🌙</span>
+      <div class="feat-title">Complete Pancha Anga</div>
+      <div class="feat-desc">Tithi, Nakshatra, Yoga, Karana and Vara — all five limbs of the Vedic almanac with auspiciousness ratings.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">⏰</span>
+      <div class="feat-title">Choghadiya & Muhurats</div>
+      <div class="feat-desc">Day and night Choghadiya with live "Now" indicator. 7 types of Shubh Muhurat with Excellent / Good / Avoid ratings.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🚫</span>
+      <div class="feat-title">Inauspicious Periods</div>
+      <div class="feat-desc">Rahukaal, Gulika Kaal and Yamaganda — all three inauspicious windows clearly shown every day.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">♈</span>
+      <div class="feat-title">Personal Rashi Guidance</div>
+      <div class="feat-desc">Daily advice, lucky colors, numbers, gemstone and Do/Avoid guidance personalised to your birth Rashi.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🤖</span>
+      <div class="feat-title">Gemini Nano AI Insights</div>
+      <div class="feat-desc">On-device AI analyses your Rashi with today's Panchang to deliver personalised Vedic guidance. Zero data sent externally.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">📅</span>
+      <div class="feat-title">7-Day Weekly View</div>
+      <div class="feat-desc">See the entire week's Panchang at a glance — Tithi, Nakshatra and auspiciousness score for every day.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🎉</span>
+      <div class="feat-title">Festival Calendar</div>
+      <div class="feat-desc">60+ Indian festivals for 2025–2026 including Diwali, Holi, Navratri, Janmashtami, Ganesh Chaturthi and more.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🔔</span>
+      <div class="feat-title">Rahukaal Notifications</div>
+      <div class="feat-desc">Get a browser notification 15 minutes before Rahukaal starts each day — never begin something inauspicious by accident.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🔒</span>
+      <div class="feat-title">100% On-Device</div>
+      <div class="feat-desc">All calculations use pure JavaScript astronomy. Works offline. No personal data is ever collected or transmitted.</div>
+    </div>
+  </div>
+</section>
+
+<div style="padding: 8px 0"><div class="divider"></div></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2 class="section-title">Simple, Honest Pricing</h2>
+  <p class="section-sub">Start free. Upgrade only if you want more. Cancel anytime.</p>
+  <div class="price-grid">
+    <div class="price-card free">
+      <div class="price-name">Free</div>
+      <div class="price-amount">$0</div>
+      <div class="price-period">forever</div>
+      <ul class="price-feats">
+        <li>Tithi, Nakshatra, Yoga</li>
+        <li>Karana & Vara</li>
+        <li>Sunrise & Sunset</li>
+        <li>Rahukaal, Gulika, Yamaganda</li>
+        <li>Brahma Muhurta</li>
+        <li>Abhijit Muhurat</li>
+        <li>Festival calendar</li>
+        <li>49+ Indian cities</li>
+      </ul>
+    </div>
+    <div class="price-card monthly">
+      <div class="price-name">Monthly</div>
+      <div class="price-amount">$5.99</div>
+      <div class="price-period">per month</div>
+      <ul class="price-feats">
+        <li>Everything in Free</li>
+        <li>Full Choghadiya</li>
+        <li>7 Shubh Muhurats</li>
+        <li>Rashi advice & share card</li>
+        <li>Rahukaal notifications</li>
+      </ul>
+    </div>
+    <div class="price-card yearly" style="position:relative">
+      <div class="price-badge">BEST VALUE — SAVE 30%</div>
+      <div class="price-name">Yearly</div>
+      <div class="price-amount">$49.99</div>
+      <div class="price-period">per year</div>
+      <ul class="price-feats">
+        <li>Everything in Monthly</li>
+        <li>Gemini Nano AI Insights</li>
+        <li>7-Day Weekly View</li>
+      </ul>
+    </div>
+    <div class="price-card lifetime">
+      <div class="price-name">Lifetime</div>
+      <div class="price-amount">$129</div>
+      <div class="price-period">one time</div>
+      <ul class="price-feats">
+        <li>Everything forever</li>
+        <li>All future updates</li>
+        <li>Supporter badge</li>
+      </ul>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:28px;font-size:15px;color:var(--muted)">
+    🎁 Leave a 5-star review and get <strong style="color:var(--gold)">30 days of Monthly plan free</strong> — claim inside the extension under Settings.
+  </p>
+</section>
+
+<div style="padding: 8px 0"><div class="divider"></div></div>
+
+<!-- PRIVACY SUMMARY -->
+<section id="privacy" style="padding:48px 24px">
+  <div class="privacy-box">
+    <h3>🔒 Your Privacy is Sacred</h3>
+    <p>PanchangPulse performs all Panchang calculations using JavaScript astronomy on your device. We do not collect your name, location, browsing history or any personal data. No analytics. No tracking. No ads. Payments are processed securely by ExtensionPay and Stripe — we never see your payment details.</p>
+    <p style="margin-top:12px"><a href="privacy.html">Read the full Privacy Policy →</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-om">🕉️</span>
+  <p>PanchangPulse v1.1.0 &nbsp;·&nbsp; Built with devotion by <a href="https://github.com/darkmessiah0071" target="_blank" rel="noopener">darkmessiah0071</a></p>
+  <p style="margin-top:10px">
+    <a href="https://chrome.google.com/webstore/detail/kngfilhmnbillfloebpiclaklobnnjef" target="_blank" rel="noopener">Chrome Web Store</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="mailto:imdarkmessiah007@gmail.com">Support</a>
+  </p>
+  <p style="margin-top:14px;font-size:12px;color:rgba(154,112,64,.4)">
+    All Panchang calculations use Lahiri Ayanamsa (Chitrapaksha) — standard for India's Rashtriya Panchang.<br>
+    &copy; 2025 PanchangPulse. All rights reserved.
+  </p>
+</footer>
+
+</body>
+</html>
